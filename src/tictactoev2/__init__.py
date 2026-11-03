@@ -1,2 +1,5 @@
+from tictactoev2.game import game
+
+
 def main() -> None:
-    print("Hello from tictactoev2!")
+    game()
