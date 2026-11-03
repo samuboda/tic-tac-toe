@@ -47,8 +47,10 @@ def game():
         board.player = board.player * -1
 
     if board.evaluate() == 1:
+        print(board)
         print("I won!")
     if board.evaluate() == -1:
+        print(board)
         print("You won!")
     if board.evaluate() == 0:
         print("It's a draw.")

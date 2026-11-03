@@ -115,9 +115,3 @@ class Node:
                     if c.bestscore == max(childscores):
                         self.move = c.modified
                 return max(childscores)
-
-
-example = Node([0, 0, 0, 0, 0, 0, 0, 0, 0], 1)
-example.explore()
-example.bestmove()
-print(example.move)
