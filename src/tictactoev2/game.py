@@ -11,7 +11,7 @@ def game():
             chosenRow = int(input("row -> "))
         except:  # noqa: E722
             print("Provide a normal value.")
-            round()
+            game()
 
         if chosenColumn == 1 and chosenRow == 1 and board.board[0] == 0:
             board.board[0] = -1
@@ -49,8 +49,7 @@ def game():
     if board.evaluate() == 1:
         print(board)
         print("I won!")
-    if board.evaluate() == -1:
-        print(board)
-        print("You won!")
+        return 1
     if board.evaluate() == 0:
         print("It's a draw.")
+        return 0
