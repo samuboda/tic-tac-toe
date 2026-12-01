@@ -73,6 +73,8 @@ class Node:
     visitednodes = []
 
     def explore(self):
+        if len(self.board) != 9:
+            raise ValueError("The board has to be 9x9!")
         self.children = []
         if self.evaluate() != 0:
             return
