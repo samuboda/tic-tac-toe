@@ -1,0 +1,37 @@
+# The name shown in the "Actions" tab on GitHub
+name: CI
+
+# WHEN should this run?
+on:
+  push:
+    branches: [main]      # every push to main (check your branch is called "main", not "master")
+  pull_request:           # every pull request, before you merge it
+
+# WHAT should run? A workflow has one or more "jobs"
+jobs:
+  test:                   # the job's name (you pick it)
+    runs-on: ubuntu-latest   # GitHub gives you a fresh Linux machine for this
+
+    # The job is a list of steps, run top to bottom.
+    # If any step fails, the job stops and you get a ❌
+    steps:
+      # 1. Download your repo onto the fresh machine (it starts empty!)
+      - uses: actions/checkout@v5
+
+      # 2. Install uv. It reads your .python-version and installs Python 3.15
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true   # remember downloaded packages between runs = faster
+
+      # 3. Install your dependencies, exactly as pinned in uv.lock
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # 4. Run the same ruff checks your pre-commit runs locally
+      - name: Lint
+        run: uv run pre-commit run --all-files
+
+      # 5. Run your tests
+      - name: Test
+        run: uv run pytest
