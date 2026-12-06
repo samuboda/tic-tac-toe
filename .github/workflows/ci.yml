@@ -20,7 +20,7 @@ jobs:
 
       # 2. Install uv. It reads your .python-version and installs Python 3.15
       - name: Install uv
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.3.2
         with:
           enable-cache: true   # remember downloaded packages between runs = faster
 
