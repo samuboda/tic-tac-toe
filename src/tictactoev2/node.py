@@ -70,8 +70,6 @@ class Node:
         visualstate = {0: " ", -1: "o", 1: "*"}
         return f"| {visualstate[self.board[0]]} | {visualstate[self.board[1]]} | {visualstate[self.board[2]]} |\n| {visualstate[self.board[3]]} | {visualstate[self.board[4]]} | {visualstate[self.board[5]]} |\n| {visualstate[self.board[6]]} | {visualstate[self.board[7]]} | {visualstate[self.board[8]]} |"
 
-    visitednodes = []
-
     def explore(self):
         if len(self.board) != 9:
             raise ValueError("The board has to be 9x9!")
@@ -85,14 +83,11 @@ class Node:
                 continue
             newboard = self.board.copy()
             newboard[i] = self.player
-            """ if newboard in self.visitednodes:
-                continue """
             newnode = Node(newboard, (-1 * self.player))
             newnode.modified = i
             newnode.parent = self
             newnode.explore()
             self.children.append(newnode)
-            self.visitednodes.append(newboard)
 
     def bestmove(self):
         if self.evaluate() != 0 or 0 not in self.board:
